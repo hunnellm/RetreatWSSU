@@ -1,0 +1,801 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!--********************************************************************
+Copyright 2019 Robert A. Beezer
+This file is part of PreTeXt.
+PreTeXt is free software: you can redistribute it and/or modify
+it under the terms of the GNU General Public License as published by
+the Free Software Foundation, either version 2 or version 3 of the
+License (at your option).
+PreTeXt is distributed in the hope that it will be useful,
+but WITHOUT ANY WARRANTY; without even the implied warranty of
+MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+GNU General Public License for more details.
+You should have received a copy of the GNU General Public License
+along with PreTeXt.  If not, see <http://www.gnu.org/licenses/>.
+*********************************************************************-->
+<pretext>
+
+    <docinfo>
+        <macros>
+        \newcommand{\definiteintegral}[4]{\int_{#1}^{#2}\,#3\,d#4}
+        </macros>
+    </docinfo>
+
+    <slideshow>
+        <title>PreTeXt</title>
+        <subtitle>A Slideshow</subtitle>
+
+        <frontmatter>
+            <titlepage data-background-color="rgb(70, 70, 255)">
+                <author>
+                    <personname>Mark Hunnell</personname>
+                    <institution>Winston-Salem State University</institution>
+                </author>
+                <event>WSSU Department of Mathematics Faculty Retreat</event>
+                <date><today/></date>
+            </titlepage>
+
+            <abstract>
+                <p>We've all been authoring wrong!</p>
+
+                <p>The good volunteers that developed (and continue developing) PreTeXt have given us some incredible tools.  I'll talk about some of them today.
+                    
+                </p>
+            </abstract>
+        </frontmatter>
+
+        
+
+        <section>
+            <title>Explanation</title>
+
+            <slide>
+                <title>What This Is</title>
+
+                <p>This is a <pretext/> <c>slideshow</c> designed mostly for testing new features.  As of 2019-11-16 it is only initiated, and not comprehensive.  If you improve a feature, please add examples here.</p>
+            </slide>
+
+            <slide>
+                <title>What This Is Not</title>
+
+                <p>This is not a comprehensive introduction to PreTeXt.  It is not a tutorial, and it is not a reference manual.</p>
+
+                <p>For those things, see the <a href="https://pretextbook.org">PreTeXt Book</a>.</p>
+            </slide>    
+            <slide>
+                <title>Introduction</title>
+                <p>
+                    <ul pause="yes">    
+                        <li>
+                            <p>
+                                <pretext/> is a <em>markup language</em> for authoring documents, especially textbooks.  It is an alternative to <latex /> and <html />.
+                            </p>
+                        </li>
+                        <li>
+                            <p>
+                                It is designed to be <em>author-friendly</em>, so that authors can focus on the content of their documents, rather than the formatting.
+                            </p>
+                        </li>
+                        <li>
+                            <p>
+                                It is designed to be <em>tool-friendly</em>, so that it can be used with a variety of tools, such as <c>pretext</c>, <c>pretext2latex</c>, <c>pretext2html</c>, and <c>pretext2pdf</c>.
+                            </p>
+                        </li>
+                        <li>
+                            <p>
+                                It is designed to be <em>collaborative-friendly</em>, so that it can be used by teams of authors, editors, and reviewers.
+                            </p>    
+                        </li>
+                    </ul>
+                    
+                </p>
+
+            </slide>
+            <slide>
+                <title>More Introduction</title>   
+                <sidebyside widths="65% 30%" gap="5%" valign="middle">
+                    
+                
+                <ul pause="yes">   
+                    <li>
+                        <p>
+                            It is designed to be <em>mobile-friendly</em>, so that it can be used on smartphones, tablets, and other mobile devices.
+                        </p>
+                    </li>
+                    <li>
+                        <p>
+                            It is designed to be <em>accessible-friendly</em>, so that it can be used by people with disabilities, such as visual impairments or cognitive disabilities.
+                        </p>
+                    </li>
+
+                    <li>
+                        <p>
+                            It is designed to be <em>open-source-friendly</em>, so that it can be used by anyone, anywhere, anytime, without any restrictions or costs.
+                        </p>
+                    </li>
+
+                    <li>
+                        <p>
+                            In short, <pretext/> is a markup language that aims to make the process of authoring documents easier, more efficient, and more enjoyable for everyone involved.
+                        </p>
+                    </li>
+
+                </ul>
+                
+               
+                
+                <image source="ptx-logo.png" width="40%">
+                    <shortdescription></shortdescription>
+                </image>
+            
+            </sidebyside>
+            </slide>
+           
+        </section>
+
+        <section xml:id="sec-History">
+            <title>History</title>
+            
+        <slide>
+            <title>TeX</title>
+       
+            <p> TeX was created by Donald Knuth in 1978. It is a typesetting system that is widely used in academia, especially in mathematics, computer science, engineering, and physics.</p>
+            <p> It is known for its ability to produce high-quality mathematical typesetting, and it is often used for writing research papers, theses, and books.</p>
+            <p> However, TeX has a steep learning curve, and it can be difficult to use for beginners.</p>    
+        </slide>
+
+    <slide>
+        <title>LaTeX</title>
+        <p> LaTeX is a document preparation system that is built on top of TeX. It was created by Leslie Lamport in the early 1980s.</p>
+        <p> LaTeX provides a higher-level interface for creating documents, making it easier to use than TeX.</p>
+        <p> It is widely used in academia, especially in mathematics, computer science, engineering, and physics.</p>
+        <p> However, LaTeX can still be difficult to use for beginners, and it can be challenging to create complex documents.</p>    
+    </slide>
+
+    <slide>
+        <title>The Problem(s)</title>
+
+        <p> TeX and LaTeX are not very mobile-friendly, making it difficult to use on smartphones, tablets, and other mobile devices.</p>
+
+        <p> They are not very accessible-friendly, making it difficult for people with disabilities, such as visual impairments or cognitive disabilities, to use.</p>
+
+        <p> It can costs tens of thousands of dollars to produce a braille version of a textbook (but it doesn't have to)   </p>
+    </slide>
+
+    <slide>
+        <title>PreTeXt</title>
+        <p> PreTeXt was created in 2016 by a group of volunteers led by Robert A. Beezer.</p>
+        <p> Side Note: I used Beezer's <em> First Course in Linear Algebra</em> when I taught Linear Algebra, and it was fantastic.</p>
+        <p> It is built on top of XML, which is a widely used markup language.</p>
+        <p> It is designed to be easy to learn and use, even for beginners.</p> 
+    </slide>
+    <slide>
+        <title>PreTeXt Paradigm</title>
+        <p> PreTeXt is based on three principles:</p>   
+        <ul pause="yes">
+            <li> Principle #1: Separation of content and presentation</li>
+            <li> Principle #2: Author-friendly</li>
+            <li> Principle #3: Tool-friendly</li>
+        </ul>
+    </slide>
+        </section>
+
+        <section xml:id="sec-features">  
+            <title>Features</title>
+            <slide>
+                <title>Features</title>
+                <p> PreTeXT has many features, such as:</p>
+                <ul pause="yes">
+                    <li>Mathematics</li>
+                    <li>Lists</li>
+                    <li>Blocks (theorem, definition, etc.)</li>
+                    <li>Interactive features (Sage, R, DoenetML, Desmos, GeoGebra, Wolfram Alpha)</li>
+                    <li>Exercises</li>
+                    <li>PreFigures</li>
+                    <li>Embedding in Canvas</li>
+                    <li>GitHub integration</li>
+                </ul>
+            </slide>    
+
+            <slide>
+                <title>More Features</title>
+                
+                <p> Even with slideshows, you can still have:</p>
+                <ul pause="yes">
+                    <li>Pausing</li>
+                    <li>Subslides</li>
+                    <li>Title slides</li>
+                    <li>Background colors and images</li>
+                    <li>Videos</li>
+                    <li>
+                        
+                            And more!
+                        
+                    </li>
+                </ul>
+            </slide>        
+                
+             
+           
+            <slide>
+                <title>Lots of Industries Rely on Data</title>
+                    
+                    
+                <ol start="2" pause="yes">
+                <li>
+                  <p>
+                    Professional Sports
+                  </p>
+                  <figure xml:id="sports-logos">
+                    <caption>Some sports teams using data</caption>
+                    <image width="40%" source="sports-logos.png">
+                    <shortdescription>
+                    logos for some of the sports teams using data
+                    </shortdescription>
+                    </image>
+                  </figure>
+                </li>
+                
+                <li>
+                  <p>
+                    Big Tech Firms
+                  </p>
+                </li>
+                <li>
+                  <p>
+                    Hospitals
+                  </p>
+                </li>
+                <li>
+                  <p>
+                    <em>Many, many, many more</em>
+                  </p>
+                </li>
+              </ol>
+              </slide>
+            <slide>
+                <title>Theorems and such</title>
+                
+                
+              <theorem xml:id="thm-temp">
+                <statement>
+                  <p>
+                    Let <m>A=\begin{bmatrix} 3 \amp 4 \\ 1 \amp 2 \end{bmatrix}</m>, then <m>\det(A)=2</m>.
+                  </p>
+                </statement>
+                <proof>
+                  <p>
+                    Recall that for a 2x2 matrix <m>\begin{bmatrix} a \amp b \\ c \amp d \end{bmatrix}</m>, the determinant is given by <m>ad-bc</m>.  Thus <m>\det(A)=3(2)-4(1)=2</m>.
+                  </p>
+                </proof>
+              </theorem>
+            </slide>
+            <slide>
+                <title>Side-by-Side</title>
+                <sidebyside widths="30% 10% 10% 10%" margins="auto" valign="middle">
+                    <figure xml:id="fig-matrix-example">
+                        <caption>Matrix examples</caption>
+                        <shortdescription>Examples of matrices</shortdescription>
+                        <image source="figure2.png" width="100%">
+                        </image>
+                    </figure>
+                    <p>
+                      <me>
+                        \left[
+                        \begin{array}{rrr|r}
+                        1 \amp 0 \amp 0 \amp 3 \\
+                        0 \amp 1 \amp 0 \amp 0 \\
+                        0 \amp 0 \amp 1 \amp -2 \\
+                        0 \amp 0 \amp 0 \amp 0 \\
+                        \end{array}
+                        \right]
+                      </me>
+                    </p>
+                    
+                    <p>
+                      <me>
+                        \left[
+                        \begin{array}{rrr|r}
+                        1 \amp 0 \amp 2 \amp 3 \\
+                        0 \amp 1 \amp -1 \amp 0 \\
+                        0 \amp 0 \amp 0 \amp 0 \\
+                        0 \amp 0 \amp 0 \amp 0 \\
+                        \end{array}
+                        \right]
+                      </me>
+                    </p>
+              
+                    <p>
+                      <me>
+                        \left[
+                        \begin{array}{rrr|r}
+                        1 \amp 0 \amp 2 \amp 0 \\
+                        0 \amp 1 \amp -1 \amp 0 \\
+                        0 \amp 0 \amp 0 \amp 1 \\
+                        0 \amp 0 \amp 0 \amp 0 \\
+                        \end{array}
+                        \right]
+                      </me>
+                    </p>
+                  </sidebyside>
+                <sidebyside widths="45% 45%" gap="10%" valign="middle">
+                    <block>
+                        <definition xml:id="def-temp">
+                            <statement>
+                                <p>
+                                    A <term>matrix</term> is a rectangular array of numbers, symbols, or expressions, arranged in rows and columns.
+                                </p>
+                            </statement>
+                        </definition>
+                    </block>
+                    
+                    <block>
+                        <example xml:id="ex-temp">
+                            <statement>
+                                <p>
+                                    Here is an example of a matrix:
+                                </p>
+                                <m>\begin{bmatrix} 1 \amp 2 \amp 3 \\ 4 \amp 5 \amp 6 \\ 7 \amp 8 \amp 9 \end{bmatrix}</m>
+                            </statement>
+                        </example>
+                    </block>
+                    
+                </sidebyside>
+                
+            </slide>    
+            <slide>
+                <title>Videos</title>
+                <p> You can even embed videos!</p>
+                <video width="70%" source="trimmed.mp4" controls="yes">
+                    <shortdescription>Example video</shortdescription>
+                </video>
+            </slide>    
+                
+        </section>
+
+        <section xml:id="sec-interactive">
+            <title>Interactice Features</title>
+            
+            
+            <slide>
+                <title>Interactive Features</title>
+
+                <p>PreTeXt has many ways to incorporate activities students can interact with.</p>
+
+                
+
+                <p>They are (mostly) OPEN SOURCE</p>
+
+                <ul pause="yes">
+                    <li>Exercises</li>
+                    <li>Sage</li>
+                    <li>R</li>
+                    <li>DoenetML</li>
+                    <li>WebWork</li>
+                    <li>Desmos</li>
+                    <li>GeoGebra</li>
+                    <li>Wolfram Alpha</li>
+                    <li>And more</li>
+                </ul>
+            </slide>
+
+            <slide>
+                <title>Exercises</title>
+                <p>PreTeXt supports exercises, which allow authors to create interactive exercises for their readers.</p>
+
+                <p> Students can answer them directly in the document, and get immediate feedback.</p>
+
+                <p> Answers are stored in the browser's local storage, so they are not sent to a server.</p>
+
+                <p pause="yes"> Yes, there is a way to do this for homework assignments, but I won't talk about it.</p>
+
+                <p> Lot's of different types of exercises are supported, such as:</p>
+                <ul pause="yes">
+                    <li>Multiple choice</li>
+                    <li>Fill in the blank</li>
+                    <li>Free response</li>
+                    <li>Matching</li>
+                    <li>And more</li>
+                </ul>   
+
+            </slide> 
+           
+              
+            <slide>
+                <title>Interactive Features: Sage</title>
+
+                <p>PreTeXt supports Sage, which allows authors to embed interactive Sage code in their documents.</p>
+
+                <sage>
+                    <input>numerical_integral(sin(x)^2, (0, 2))</input>
+                    <!-- need to use wildcard matching to make this doctestable -->
+                    <output>(1.189200623826982, 1.320277913471315e-14)</output>
+                </sage>
+
+                <p> Also works R, Python, Julia, and many more.</p> 
+            </slide>
+
+            <slide>
+                <title>Interactive Features: R</title>
+
+                <p>PreTeXt supports R</p>
+
+                <sage language="r">
+                    <input>
+                  numsamp=100
+                n=50
+                p=0.23
+      
+                samp_phat = rep(NA, numsamp)
+                samp_SE = rep(NA, numsamp)
+                color_vec=rep(NA, numsamp)
+              
+                for(i in 1:numsamp){
+                  samp = rbinom(1,n,p) # obtain a sample of size n  from the population
+                  samp_phat[i] = samp/n    # Find the proportion for this sample
+                  samp_SE[i] = sqrt(samp_phat[i]*(1-samp_phat[i])/n)  # Find the standard error
+                }
+                lower_vector = samp_phat - 1.96 * samp_SE
+                upper_vector = samp_phat + 1.96 * samp_SE
+      
+                for (j in 1:numsamp){
+                  color_vec[j]="red"
+                  if(p&gt;=lower_vector[j] &amp; upper_vector[j]&gt;=p){color_vec[j]="blue"}
+                }
+                plot(c(min(lower_vector),max(upper_vector)), c(0, 1 + numsamp), type = "n")
+                for (i in 1:numsamp) lines( c(lower_vector[i], upper_vector[i]),c(i, i), lwd = 2, col=color_vec[i], add=TRUE)
+                abline(v = p, lwd = 2, lty = 2)
+      
+              
+                    </input>
+            </sage>
+            </slide>
+
+            <slide>
+                <title>Interactive Features: DoenetML</title>
+                <block pause="yes">
+                    <p>
+                        PreTeXt supports DoenetML, which allows authors to embed interactive DoenetML code in their documents.
+                    </p>
+                
+                <interactive label="interactive-doenetml-example" platform="doenetml" width="200%" aspect="3:2">
+                    <slate surface="doenetml">
+                    &lt;p&gt;
+                    Adjust the vectors &lt;m&gt;\vec u&lt;/m&gt;, &lt;m&gt;\vec v&lt;/m&gt;, and &lt;m&gt;\vec w&lt;/m&gt; in the
+                    left graph to visualize the areas calculated by
+                    &lt;m&gt;\det[\vec u\hspace{0.5em}\vec w]&lt;/m&gt;, &lt;m&gt;\det[\vec v\hspace{0.5em}\vec w]&lt;/m&gt;,
+                    and
+                    &lt;m&gt;\det[\vec u+\vec v\hspace{0.5em}\vec w]&lt;/m&gt;.
+                    &lt;/p&gt;
+                    &lt;setup&gt;&lt;line through="(0,0) $v" name="vLine"/&gt;&lt;math simplify  name="c"&gt;$cv.x/$v.x&lt;/math&gt;&lt;/setup&gt;
+                    &lt;sideBySide&gt;
+                    &lt;graph xmin="-4" ymin="-4" xmax="16" ymax="16"&gt;
+                    &lt;m draggable="false" anchor="(10,14)"&gt;
+                    \det[\vec u\hspace{0.5em}\vec w],
+                    \det[\vec v\hspace{0.5em}\vec w]
+                    &lt;/m&gt;
+                    &lt;point name="u" styleNumber="3"&gt;
+                    (6,2)
+                    &lt;label&gt;&lt;m&gt;\vec u&lt;/m&gt;&lt;/label&gt;
+                    &lt;/point&gt;
+                    &lt;point name="w" styleNumber="3"&gt;
+                    (3,7)
+                    &lt;label&gt;&lt;m&gt;\vec w&lt;/m&gt;&lt;/label&gt;
+                    &lt;/point&gt;
+                    &lt;point name="uPlusV" styleNumber="4"&gt;
+                    (9,5)
+                    &lt;label&gt;&lt;m&gt;\vec v&lt;/m&gt;&lt;/label&gt;
+                    &lt;/point&gt;
+                    &lt;polygon vertices="(0,0) $u $u+$w $w" filled draggable="false" styleNumber="3"/&gt;
+                    &lt;polygon vertices="$u $uPlusV $uPlusV+$w $u+$w" filled draggable="false" styleNumber="4"/&gt;
+                    &lt;lineSegment endpoints="(0,0) $uPlusV" styleNumber="6"/&gt;
+                    &lt;lineSegment endpoints="$w $uPlusV+$w" styleNumber="6"/&gt;
+                    &lt;/graph&gt;
+                    &lt;graph xmin="-4" ymin="-4" xmax="16" ymax="16"&gt;
+                    &lt;m draggable="false" anchor="(12,14)"&gt;
+                    \det[\vec u+\vec v\hspace{0.5em}\vec w]
+                    &lt;/m&gt;
+                    &lt;polygon vertices="(0,0) $uPlusV $uPlusV+$w $w" filled draggable="false" styleNumber="2"/&gt;
+                    &lt;point draggable="false" styleNumber="3"&gt;
+                    $w
+                    &lt;label&gt;&lt;m&gt;\vec w&lt;/m&gt;&lt;/label&gt;
+                    &lt;/point&gt;
+                    &lt;point draggable="false" styleNumber="4"&gt;
+                    $uPlusV
+                    &lt;label&gt;&lt;m&gt;\vec u+\vec v&lt;/m&gt;&lt;/label&gt;
+                    &lt;/point&gt;
+                    &lt;lineSegment endpoints="(0,0) $u" styleNumber="6"/&gt;
+                    &lt;lineSegment endpoints="$u $uPlusV" styleNumber="6"/&gt;
+                    &lt;lineSegment endpoints="$w $w+$u" styleNumber="6"/&gt;
+                    &lt;lineSegment endpoints="$w+$u $w+$uPlusV" styleNumber="6"/&gt;
+                    &lt;/graph&gt;
+                    &lt;/sideBySide&gt;
+                    </slate>
+                              </interactive>
+                            </block>          
+            </slide>    
+   
+
+            
+            <slide>
+                <title>Even Animations</title>
+                
+                <interactive desmos = "azgodpycnt" width="150%" aspect="3:3" />
+            </slide>    
+            
+            
+        </section>
+
+
+
+        <section>
+            <title>Lists</title>
+
+
+            <slide>
+                <title>Ordered Lists, All At Once</title>
+
+                <p><ol>
+                    <li>Two conversions: print-on-demand, electronic <init>PDF</init></li>
+                    <li>Extensive use of the <c>tcolorbox</c> package (CSS-like)</li>
+                    <li>Evolving styling/themes (Andrew Rechnitzer, David Farmer)</li>
+                </ol></p>
+            </slide>
+
+
+            <slide>
+                <title>Ordered Lists, With Features</title>
+
+                <p>These are enumerated with capital letters.</p>
+
+                <p><ol marker="A">
+                    <li>Two conversions: print-on-demand, electronic <init>PDF</init></li>
+                    <li>Extensive use of the <c>tcolorbox</c> package (CSS-like)</li>
+                    <li>Evolving styling/themes (Andrew Rechnitzer, David Farmer)</li>
+                </ol></p>
+
+                <p>These are inline</p>
+
+                <p><ol marker="i" cols="2">
+                    <li>print-on-demand</li>
+                    <li>electronic <init>PDF</init></li>
+                </ol></p>
+
+                <p>And these have pauses.</p>
+                <p><ol pause="yes">
+                    <li>Two conversions: print-on-demand, electronic <init>PDF</init></li>
+                    <li>Extensive use of the <c>tcolorbox</c> package (CSS-like)</li>
+                    <li>Evolving styling/themes (Andrew Rechnitzer, David Farmer)</li>
+                </ol></p>
+            </slide>
+
+
+            <slide>
+                <title>Unordered Lists, All At Once</title>
+
+                <p><ul>
+                    <li><p>XML syntax is a nested hierarchy (a tree)<ul>
+                        <li><tag>foo</tag><ellipsis/><tag>/foo</tag></li>
+                        <li><tage>bar</tage></li>
+                        <li><c>&lt;baz qux="corge"&gt;</c></li>
+                    </ul></p></li>
+                    <li>Does not have to be <em>UGLY</em>!</li>
+                    <li><pretext/> is <q>author-friendly</q> (Principle #2)</li>
+                </ul></p>
+            </slide>
+
+
+            <slide>
+                <title>Unordered Lists, With Pause</title>
+
+                <!-- Pauses in interior list only acts oddly -->
+                <p><ul pause="yes">
+                    <li><p>XML syntax is a nested hierarchy (a tree)<ul pause="yes">
+                        <li><tag>foo</tag><ellipsis/><tag>/foo</tag></li>
+                        <li><tage>bar</tage></li>
+                        <li><c>&lt;baz qux="corge"&gt;</c></li>
+                    </ul></p></li>
+                    <li>Does not have to be <em>UGLY</em>!</li>
+                    <li><pretext/> is <q>author-friendly</q> (Principle #2)</li>
+                </ul></p>
+            </slide>
+
+
+            <slide>
+                <title>Description Lists, All At Once</title>
+
+                <p><dl>
+                    <li>
+                        <title>Central Processing Unit (CPU)</title>
+                        <p>Controls most of the activities of the computer, performs the arithmetic and logical operations, and contains a small amount of very fast memory.</p>
+                    </li>
+
+                    <li>
+                        <title>Memory</title>
+                        <p>Provides storage for the instructions for the CPU and the data they manipulate.</p>
+                    </li>
+
+                    <li>
+                        <title>Input/Output (I/O)</title>
+                        <p>Communicates with the outside world and with mass storage devices (e.g., disks).</p>
+                    </li>
+
+                    <li>
+                        <title>Bus!</title>
+                        <p>A communication pathway with a protocol specifying exactly how the pathway is used. (The punctuation is just for testing.)</p>
+                    </li>
+                </dl></p>
+            </slide>
+
+            <slide>
+                <title>Description Lists, With Pauses</title>
+
+                <p><dl pause="yes">
+                    <li>
+                        <title>Central Processing Unit (CPU)</title>
+                        <p>Controls most of the activities of the computer, performs the arithmetic and logical operations, and contains a small amount of very fast memory.</p>
+                    </li>
+
+                    <li>
+                        <title>Memory</title>
+                        <p>Provides storage for the instructions for the CPU and the data they manipulate.</p>
+                    </li>
+
+                    <li>
+                        <title>Input/Output (I/O)</title>
+                        <p>Communicates with the outside world and with mass storage devices (e.g., disks).</p>
+                    </li>
+
+                    <li>
+                        <title>Bus!</title>
+                        <p>A communication pathway with a protocol specifying exactly how the pathway is used. (The punctuation is just for testing.)</p>
+                    </li>
+                </dl></p>
+            </slide>
+
+            <slide>
+                <title>Blocks: <tag>definition</tag></title>
+
+                <definition xml:id="definition-indefinite-integral">
+                    <idx>indefinite integral</idx><idx><h>integral</h><h>indefinite integral</h></idx>
+                    <notation>
+                        <usage><m>\int\,f(x)\,dx</m></usage>
+                        <description>indefinite integral of <m>f(x)</m></description>
+                    </notation>
+                    <statement>
+                        <p>Suppose that <m>\frac{d}{dx}F(x)=f(x)</m>.  Then the <term>indefinite integral</term> of <m>f(x)</m> is <m>F(x)</m> and is written as <me>\int\,f(x)\,dx=F(x)</me>.</p>
+                    </statement>
+                </definition>
+            </slide>
+
+            <slide>
+                <title>Blocks: <tag>theorem</tag></title>
+
+                <p>This should also test other <q>theorem-like</q>, such as <tag>corollary</tag>.</p>
+
+                <theorem xml:id="theorem-FTC">
+                    <title>The Fundamental Theorem of Calculus</title>
+                    <idx><h>Fundamental Theorem of Calculus</h></idx>
+
+                    <statement>
+                        <p>If <m>f(x)</m> is continuous, and the derivative of <m>F(x)</m> is <m>f(x)</m>, then <me>\definiteintegral{a}{b}{f(x)}{x}=F(b)-F(a)</me><idx><h>test: buried in theorem/statement/p</h></idx></p>
+                    </statement>
+                    <proof>
+                        <p>Left to the reader.</p>
+                    </proof>
+                </theorem>
+            </slide>
+
+        </section>
+
+        
+
+
+        <section xml:id="sec-prefigure">
+            <title>PreFigure</title>
+            <slide pause="yes">
+                <title>PreFigure Example</title>
+
+                <p pause="yes">PreTeXt has a <c>prefigure</c> environment that allows authors to create figures that are not part of the main content, but are still part of the document.</p>
+
+                <p pause="yes">For example, here is a PreFigure:</p>
+            
+            
+                <block>
+                <figure xml:id="fig-prefigure-example" pause="yes">
+                    <caption>PreFigure images can be read by screen-readers, sonify functions, and converted to braille.</caption>
+                
+                <image source="figure.svg" width="100%"> 
+                    <shortdescription>(for accessibility)</shortdescription>
+                </image>
+            </figure>
+        </block>
+        </slide>
+            
+        </section>
+        <section xml:id="sec-canvas">
+            <title>Embedding in Canvas</title>
+            <slide>
+                <title>Embedding in Canvas</title>
+
+                <p>PreTeXt supports embedding content in a <c>canvas</c> element, which allows authors to create interactive content that can be embedded in their documents.</p>
+
+                <p pause="yes">I'll switch over to one I used for Linear Algebra this summer.</p>    
+            </slide>
+            
+        </section>
+        <section xml:id="sec-github" pause="yes">
+            <title>GitHub</title>
+            <slide>
+            <title>GitHub</title>
+            <p> GitHub is a web-based platform that uses git to manage repositories.</p>
+            <p> It offers many features, such as:</p>
+            <ul pause="yes">
+                <li>Version control</li>
+                <li>Collaboration</li>
+                <li>Free for educators and students</li>
+                <li>Integrates with GitHub Codespaces</li>
+            </ul>
+        </slide>
+        <slide>
+            <title>GitHub and PreTeXt</title>
+            <ul pause="yes">
+                
+            <li>PreTeXt is hosted on GitHub, which allows authors to collaborate on documents, track changes, and manage versions.</li>
+            <li>It gets a little technical, but it is worth it.</li>
+            <li>git is the program</li>
+            <li>GitHub is the service</li>
+            <li>GitHub is a web-based platform that uses git to manage repositories.</li>
+            <li>It is a great way to collaborate on documents, track changes, and manage versions.</li>
+            <li>It is also a great way to share your work with others.</li>
+            </ul>
+            </slide>
+        </section>
+
+        <section xml:id="sec-started">
+            <title>Getting Started</title>
+            <slide>
+                <title>Getting Started</title>
+
+                <p>To get started with PreTeXt, you can:</p>
+
+                <ul pause="yes">
+                    <li>Read the <a href="https://pretextbook.org">PreTeXt Book</a></li>
+                    <li>Join the <a href="https://groups.google.com/g/pretext-support">PreTeXt Support Group</a></li>
+                </ul>
+
+                <p>But more importantly:</p>
+                <ul pause="yes">
+                    <li><p>Create a GitHub Account if you don't have one
+                    <ul>
+                        <li>
+                            
+                                They're free, and educators get a bunch of perks.
+                            
+                        </li>
+                    </ul>
+                    </p></li>
+                <li> And then ...</li></ul></slide>
+            <slide>
+                <title>Getting Started, Continued</title>
+                <ul pause="yes">
+                    <li><p>Clone a sample project and edit it in GitHub Codespaces
+                    <ul pause="yes">
+                        <li>
+                            <p>
+                                It's free for educators and students, and you don't have to install anything on your computer.
+                            </p>
+                        </li>
+                        <li>This saves a ton of hassle with dependencies, python versions, local configurations, etc.</li>
+                        <li>Just edit the files in your browser, and see the results in your browser.</li>
+                        <li>When you're ready, you can download the files to your computer, or push them to your own GitHub repository.</li>
+                    
+                    </ul>
+                    </p></li>
+                </ul>
+            </slide>
+            
+        </section>
+    </slideshow>
+</pretext>
